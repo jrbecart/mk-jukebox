@@ -1,0 +1,20 @@
+#!/bin/bash
+# Batocera custom service for the music web remote.
+# Install to /userdata/system/services/playweb (chmod +x), then:
+#   batocera-services enable playweb
+#   batocera-services start  playweb
+# Serves http://<cabinet-ip>:8081/
+case "$1" in
+  start)
+    pkill -f /userdata/system/scripts/playweb.py 2>/dev/null
+    export HOME=/userdata/system   # services start with HOME=/ (Kodi needs ~/.kodi)
+    nohup python3 /userdata/system/scripts/playweb.py \
+      >/userdata/system/logs/playweb.log 2>&1 &
+    ;;
+  stop)
+    pkill -f /userdata/system/scripts/playweb.py 2>/dev/null
+    ;;
+  restart)
+    "$0" stop; sleep 1; "$0" start
+    ;;
+esac

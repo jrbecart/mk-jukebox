@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<gameList>
+	<game>
+		<path>./Kodi-80s.sh</path>
+		<name>80s</name>
+		<desc>Launch Kodi and play the 80s playlist.</desc>
+	</game>
+	<game>
+		<path>./Kodi-90s.sh</path>
+		<name>90s</name>
+		<desc>Launch Kodi and play the 90s playlist.</desc>
+	</game>
+	<game>
+		<path>./Kodi-2000s.sh</path>
+		<name>2000s</name>
+		<desc>Launch Kodi and play the 2000s playlist.</desc>
+	</game>
+	<game>
+		<path>./Kodi-Disney.sh</path>
+		<name>Disney</name>
+		<desc>Launch Kodi and play the Disney playlist.</desc>
+	</game>
+	<game>
+		<path>./Kodi-Kids.sh</path>
+		<name>Kids</name>
+		<desc>Launch Kodi and play the Kids playlist.</desc>
+	</game>
+</gameList>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ================================================================== -->
+<!-- Mortal Kombat arcade - Kodi music / visualizer controls            -->
+<!--                                                                    -->
+<!-- Goal: while the ProjectM visualizer is playing, let the player pop -->
+<!-- open the song list (the "Now Playing" queue), pick a different     -->
+<!-- track, and jump back to the visualizer.                            -->
+<!--                                                                    -->
+<!-- To keep it foolproof on the arcade panel, *any* of the main face   -->
+<!-- buttons (A/B/X/Y) or Start opens the song list - you don't have to -->
+<!-- remember which one. L1/R1 skip tracks.                             -->
+<!--                                                                    -->
+<!-- In the song list: any corner button plays the highlighted song, and -->
+<!-- START goes back to the visualizer. So START toggles the list.       -->
+<!-- ================================================================== -->
+<keymap>
+
+  <!-- Full-screen music visualizer (window 12006) -->
+  <Visualisation>
+    <joystick profile="game.controller.default">
+      <!-- ANY main button (or Start) opens the Now-Playing song list -->
+      <a>ActivateWindow(MusicPlaylist)</a>
+      <b>ActivateWindow(MusicPlaylist)</b>
+      <x>ActivateWindow(MusicPlaylist)</x>
+      <y>ActivateWindow(MusicPlaylist)</y>
+      <start>ActivateWindow(MusicPlaylist)</start>
+      <!-- L1 / R1: previous / next track without leaving the visualizer -->
+      <leftbumper>PlayerControl(Previous)</leftbumper>
+      <rightbumper>PlayerControl(Next)</rightbumper>
+    </joystick>
+  </Visualisation>
+
+  <!-- Now-Playing music queue (window 10500) -->
+  <MusicPlaylist>
+    <joystick profile="game.controller.default">
+      <!-- ANY corner button plays the highlighted song (joystick up/down to choose) -->
+      <a>Select</a>
+      <b>Select</b>
+      <x>Select</x>
+      <y>Select</y>
+      <!-- START (same encoder input for Kodi and Batocera) goes back to the visualizer -->
+      <start>ActivateWindow(Visualisation)</start>
+      <!-- L1 / R1: previous / next track -->
+      <leftbumper>PlayerControl(Previous)</leftbumper>
+      <rightbumper>PlayerControl(Next)</rightbumper>
+    </joystick>
+  </MusicPlaylist>
+
+</keymap>

@@ -1,0 +1,11 @@
+<addon id="service.autoexec" name="Autoexec Service" version="1.0.2" provider-name="Jean-Roch Bécart">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py" start="startup" />
+  <extension point="xbmc.addon.metadata">
+    <summary>Run code at Kodi startup (play playlist + open UI)</summary>
+    <platform>all</platform>
+  </extension>
+</addon>
+

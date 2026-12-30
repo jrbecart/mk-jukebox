@@ -1,0 +1,38 @@
+# Never back up media or roms
+*.mp3
+*.MP3
+*.flac
+*.wav
+*.m4a
+roms/**/*.zip
+roms/**/*.7z
+roms/**/*.chd
+roms/**/*.iso
+roms/**/*.bin
+roms/**/*.cue
+
+# Real secret values (restore.sh reads them; backup.sh writes them)
+secrets.env
+
+# Caches / databases / thumbnails / logs
+*.db
+*.db.old
+Thumbnails/
+Savestates/
+*.log
+*.pyc
+__pycache__/
+.DS_Store
+
+# Your own settings, pulled by backup.sh. Ignored so they can't be pushed to a
+# public repo by mistake: keep them in a private one.
+/batocera/
+/kodi/userdata/
+/kodi/addons/*
+!/kodi/addons/service.autoexec/
+/kodi/keymaps/*
+!/kodi/keymaps/zzz_arcade_music.xml
+/roms/kodi-shortcuts/images/
+
+# Made by tools/make_cheatsheet.py (contains your cabinet's address)
+/docs/cheatsheet.html
